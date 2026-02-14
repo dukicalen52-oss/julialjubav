@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Für Julia ❤️</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-image: url('roses.jpg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      overflow: hidden;
+      position: relative;
+    }
+    
+    body::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.35);
+      z-index: 0;
+    }
+
+    .container {
+      text-align: center;
+      padding: 20px;
+      position: relative;
+      z-index: 1;
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(10px);
+      border-radius: 30px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+      max-width: 90%;
+      animation: fadeIn 1s ease-in;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .name {
+      font-size: 4em;
+      font-weight: bold;
+      background: linear-gradient(45deg, #ff6b9d, #ffa07a);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 20px;
+      animation: bounce 2s infinite;
+      text-shadow: 2px 2px 20px rgba(255, 107, 157, 0.5);
+    }
+
+    @keyframes bounce {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-10px);
+      }
+    }
+
+    .emoji {
+      font-size: 6em;
+      margin: 20px 0;
+      animation: pulse 1.5s infinite;
+      filter: drop-shadow(0 0 20px rgba(255, 107, 157, 0.6));
+    }
+
+    @keyframes pulse {
+      0%, 100% {
+        transform: scale(1);
+      }
+      50% {
+        transform: scale(1.1);
+      }
+    }
+
+    .question {
+      font-size: 2em;
+      color: white;
+      margin: 30px 0;
+      font-weight: 600;
+      text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.5);
+    }
+
+    .buttons {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin: 30px 0;
+    }
+
+    button {
+      padding: 20px 40px;
+      font-size: 1.5em;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: all 0.3s ease;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    }
+
+    .yes-btn {
+      background: linear-gradient(135deg, #ff6b9d, #ff8fab);
+      color: white;
+      animation: pulse 2s infinite;
+    }
+
+    .yes-btn:hover {
+      transform: scale(1.1);
+      box-shadow: 0 8px 25px rgba(255, 107, 157, 0.5);
+    }
+
+    .no-btn {
+      background: linear-gradient(135deg, #6b7280, #9ca3af);
+      color: white;
+      position: relative;
+      transition: all 0.2s ease;
+    }
+
+    .success {
+      display: none;
+      text-align: center;
+    }
+
+    .success.active {
+      display: block;
+      animation: fadeIn 1s ease-in;
+    }
+
+    .success-emoji {
+      font-size: 8em;
+      margin: 20px 0;
+      animation: bounce 1s infinite;
+    }
+
+    .success-text {
+      font-size: 2.5em;
+      color: white;
+      font-weight: bold;
+      margin: 20px 0;
+      text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.5);
+    }
+
+    .success-message {
+      font-size: 1.8em;
+      color: white;
+      margin: 15px 0;
+      font-weight: 600;
+      text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.4);
+    }
+
+    .footer {
+      margin-top: 40px;
+      color: white;
+      font-size: 0.9em;
+      opacity: 0.9;
+      text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.5);
+    }
+
+    .confetti {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      background: #f0f;
+      position: absolute;
+      animation: confettiFall 3s linear infinite;
+    }
+
+    @keyframes confettiFall {
+      to {
+        transform: translateY(100vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .name {
+        font-size: 3em;
+      }
+      .emoji {
+        font-size: 4em;
+      }
+      .question {
+        font-size: 1.5em;
+      }
+      button {
+        padding: 15px 30px;
+        font-size: 1.2em;
+      }
+      .success-text {
+        font-size: 2em;
+      }
+      .success-message {
+        font-size: 1.4em;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container" id="questionContainer">
+    <div class="name">Julia</div>
+    <div class="emoji">🌹❤️</div>
+    <div class="question">Willst du mein Valentinsschatz sein?</div>
+    <div class="buttons">
+      <button class="yes-btn" id="yesBtn">Ja! ❤️</button>
+      <button class="no-btn" id="noBtn">Nein</button>
+    </div>
+    <div class="footer">Diese Seite wurde nur für Julia erstellt ✨</div>
+  </div>
+
+  <div class="container success" id="successContainer">
+    <div class="success-emoji">🥰</div>
+    <div class="success-text">Jaaa! 🎉</div>
+    <div class="success-message">Kocham cię najbardziej na świecie</div>
+    <div class="success-message">Du bist mein alles 💕</div>
+  </div>
+
+  <script>
+    let noClickCount = 0;
+    
+    document.addEventListener('DOMContentLoaded', function() {
+      const yesBtn = document.getElementById('yesBtn');
+      const noBtn = document.getElementById('noBtn');
+      const questionContainer = document.getElementById('questionContainer');
+      const successContainer = document.getElementById('successContainer');
+
+      function handleYes() {
+        questionContainer.style.display = 'none';
+        successContainer.classList.add('active');
+        createConfetti();
+      }
+
+      function handleNo() {
+        noClickCount++;
+        
+        if (noClickCount >= 3) {
+          noBtn.style.display = 'none';
+          return;
+        }
+
+        const maxX = window.innerWidth - noBtn.offsetWidth - 20;
+        const maxY = window.innerHeight - noBtn.offsetHeight - 20;
+        
+        const randomX = Math.random() * maxX;
+        const randomY = Math.random() * maxY;
+        
+        noBtn.style.position = 'fixed';
+        noBtn.style.left = randomX + 'px';
+        noBtn.style.top = randomY + 'px';
+      }
+
+      function createConfetti() {
+        const colors = ['#ff6b9d', '#ffa07a', '#98d8c8', '#f7dc6f', '#bb8fce', '#85c1e2', '#f8b739', '#52de97'];
+        
+        for (let i = 0; i < 120; i++) {
+          setTimeout(() => {
+            const confetti = document.createElement('div');
+            confetti.className = 'confetti';
+            confetti.style.left = Math.random() * 100 + 'vw';
+            confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+            confetti.style.animationDuration = (Math.random() * 2 + 2) + 's';
+            confetti.style.animationDelay = Math.random() + 's';
+            document.body.appendChild(confetti);
+            
+            setTimeout(() => confetti.remove(), 4000);
+          }, i * 30);
+        }
+      }
+
+      yesBtn.addEventListener('click', handleYes);
+      yesBtn.addEventListener('touchend', function(e) {
+        e.preventDefault();
+        handleYes();
+      });
+
+      noBtn.addEventListener('click', handleNo);
+      noBtn.addEventListener('touchend', function(e) {
+        e.preventDefault();
+        handleNo();
+      });
+    });
+  </script>
+</body>
+</html>
